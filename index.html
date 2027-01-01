@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arre Égua!</title>
+<meta name="description" content="A speaking course in Brazilian Portuguese for a complete beginner travelling to Fortaleza, told as a cordel booklet of black woodcut prints on coloured paper. The learner plays an English tourist at a beach bar, a crab night, a market and a family lunch, says each reply out loud, then hears the Brazilian voice and their own recording back to back. Phrases return at growing intervals, like a Pimsleur audio lesson or spaced repetition flashcards.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="theme-color" content="#ffc21a">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Zilla+Slab:wght@500;700&display=swap">
+<style>
+:root{--y:#ffc21a;--r:#e5341d;--t:#12a5a0;--k:#16110d;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--y);color:var(--k);font:500 17px/1.4 "Zilla Slab",Rockwell,Georgia,serif;overflow-x:clip}
+h1,h2,.big{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+button{font:700 17px/1.2 "Zilla Slab",Rockwell,serif;color:var(--k);background:var(--w);border:3px solid var(--k);border-radius:4px;min-height:48px;padding:10px 16px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translate(2px,2px)}
+button:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.go{background:var(--r);color:var(--w);font:400 19px/1.1 "Alfa Slab One",Rockwell,serif;box-shadow:4px 4px 0 var(--k);min-height:56px}
+.go:active{box-shadow:none;transform:translate(4px,4px)}
+.quiet{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding-inline:8px}
+
+/* home */
+#home{max-width:1100px;margin:auto;padding:22px 0 40px}
+#home>*{margin-inline:20px}
+#home h1{line-height:1.2;font-size:clamp(46px,13vw,92px)}
+#home .sub{font-size:19px;margin-top:8px;max-width:34em}
+#line{margin:20px 0 0!important;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 22px;position:relative;scroll-padding-left:20px;background:linear-gradient(var(--k),var(--k)) 0 20px/100% 4px no-repeat local}
+.book{flex:0 0 min(62vw,270px);scroll-snap-align:start;position:relative;border:3px solid var(--k);background:var(--c);padding:22px 12px 12px;text-align:center;box-shadow:5px 5px 0 var(--k);display:flex;flex-direction:column;gap:8px;border-radius:0}
+.book::before,.book::after{content:"";position:absolute;top:-20px;width:11px;height:32px;background:var(--w);border:3px solid var(--k);border-radius:3px}
+.book::before{left:18%}.book::after{right:18%}
+.book .pic{border:3px solid var(--k);aspect-ratio:3/3.7;background-size:cover;background-color:var(--c);background-blend-mode:multiply}
+.book .t{font:400 21px/1.05 "Alfa Slab One",Rockwell,serif;min-height:2.1em;text-wrap:balance}.book .e{font-size:16px;font-weight:500;line-height:1.25}
+.won{position:absolute;right:6px;top:46%;transform:rotate(-14deg);border:4px solid var(--r);color:var(--r);background:var(--w);padding:4px 10px;font:400 24px/1 "Alfa Slab One",Rockwell,serif}
+#act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+#act .go{flex:1 1 240px;max-width:420px}
+#how{margin-top:26px;border-top:4px solid var(--k);padding-top:16px;max-width:44em}
+#words{margin-top:26px}
+#words h2{font-size:26px;margin-bottom:10px}
+.word{display:flex;align-items:center;gap:12px;border-top:2px solid var(--k);padding:10px 0}
+.word div{flex:1}.word b{display:block;font-size:19px;line-height:1.2}.word small{font-size:15px}
+
+/* play */
+#play{height:100%;min-height:560px;max-width:560px;margin:auto;display:flex;flex-direction:column;background:var(--c,var(--y))}
+#top{display:flex;align-items:center;gap:10px;padding:6px 10px}
+#top button{min-height:44px;padding:4px 10px}
+#bar{flex:1;height:10px;border:3px solid var(--k);background:var(--w);box-sizing:content-box}
+#bar i{display:block;height:100%;background:var(--r);width:0}
+#pic{flex:0 1 min(100vw,48%);min-height:150px;border-bottom:4px solid var(--k);background:var(--c) center 45%/cover;background-blend-mode:multiply}
+#talk{padding:0 16px;margin-top:-26px;display:flex;flex-direction:column;gap:14px}
+.bal{position:relative;background:var(--w);border:3px solid var(--k);border-radius:9px 15px 7px 17px/14px 8px 16px 9px;padding:10px 18px;max-width:88%;font-size:20px;font-weight:700;line-height:1.2}
+.bal::before{content:"";position:absolute;top:-16px;width:22px;height:16px;background:var(--k);clip-path:polygon(0 100%,100% 100%,60% 0)}
+.bal::after{content:"";position:absolute;top:-9px;width:14px;height:13px;background:var(--w);clip-path:polygon(0 100%,100% 100%,60% 0)}
+.him{align-self:flex-end}.him::before{right:44px}.him::after{right:48px}
+.me{align-self:flex-start;min-width:62%}.me::before{left:44px}.me::after{left:48px}
+.bal small{display:block;font-size:15px;font-weight:500;margin-top:3px}
+.me.blank{border-style:dashed}
+.dots{letter-spacing:5px}
+.bal button{min-height:44px;margin:0 -8px -6px;padding:4px 8px;font-size:15px}
+#box{padding:14px 18px 0;flex:1 0 auto}
+#box .big{font-size:clamp(24px,7vw,32px)}
+#box .snd{font-size:19px;margin-top:6px}
+#box .tip{margin-top:8px;font-size:16px}
+#box .ask{font-size:16px}
+.note{margin-top:10px;font-weight:700}
+#lamp{display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;margin-top:12px;min-height:60px;padding:8px 14px;border:3px solid var(--k);border-radius:4px;font-size:18px;font-weight:700}
+#lamp b{flex:none;width:28px;height:28px;border-radius:50%;border:3px solid var(--k)}
+#lamp i{position:absolute;left:0;bottom:0;height:8px;background:var(--k)}
+#lamp.lit{background:var(--r);color:var(--w);font:400 28px/1 "Alfa Slab One",Rockwell,serif}
+#lamp.lit b{background:var(--w)}
+.cmp{display:flex;gap:12px;margin-top:12px}.cmp button{flex:1}.cmp .on{background:var(--k);color:var(--w)}
+#keys{display:flex;flex-wrap:wrap;gap:12px;padding:12px 18px max(18px,env(safe-area-inset-bottom))}
+#keys button{flex:1 1 auto}
+#verse{font-size:18px;font-weight:700;margin-top:10px;white-space:pre-line}
+.small{font-size:15px}
+#play.end{height:auto;min-height:100%}
+#play.end #pic{flex:none;height:min(100vw,52vh)}
+#play.end #talk{display:none}
+</style></head><body>
+
+<main id="home">
+  <h1>Arre Égua!</h1>
+  <p class="sub">Speak Portuguese in Fortaleza, one scrape at a time. Four stories, ten minutes each, out loud, from zero.</p>
+  <div id="line" tabindex="0" aria-label="Missions"></div>
+  <div id="act"></div>
+  <section id="words" hidden><h2>Phrases in your pocket</h2><div id="list"></div></section>
+  <p id="how">Someone talks to you. You answer out loud, before you see the Portuguese. The microphone opens by itself and closes when you stop talking. Then you hear the Brazilian voice and your own, one after the other. Nobody gives you a mark: your ear does the work. Every phrase returns on another day, and you can ask for any of them back sooner. Recordings stay on this phone and vanish when you move on.</p>
+</main>
+
+<main id="play" hidden>
+  <div id="top"><button id="quit">Close</button><div id="bar" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+  <div id="pic" role="img"></div>
+  <div id="talk"></div>
+  <div id="box" aria-live="polite"></div>
+  <div id="keys"></div>
+</main>
+
+<script>
+{
+// ---------- content ----------
+// build: chunks said aloud, smallest first, ending in the whole phrase
+const P={
+ boa:{pt:'Boa tarde!',en:'Good afternoon!',snd:'BOH-ah TAR-jee',build:['tarde','boa tarde'],tip:'“De” at the end of a word sounds like “jee” here.'},
+ bem:{pt:'Tudo bem!',en:'All good!',snd:'TOO-doo beng',build:['bem','tudo bem'],tip:'It is the question and the answer. For “beng”, stop before you reach the g.'},
+ coco:{pt:'Uma água de coco, por favor.',en:'A coconut water, please.',snd:'OO-mah AH-gwah jee KOH-koo, por fah-VOR',build:['coco','água de coco','uma água de coco','uma água de coco, por favor'],tip:'Hit the first half: KOH-koo. Say koh-KOH and you have ordered a glass of poo.'},
+ gel:{pt:'Bem gelada!',en:'Really cold!',snd:'beng zheh-LAH-dah',build:['gelada','bem gelada'],tip:'The g is soft, like the s in “measure”. “Bem” means well, and also really.'},
+ peixe:{pt:'Eu quero um peixe frito.',en:'I want a fried fish.',snd:'EH-oo KEH-roo oong PAY-shee FREE-too',build:['peixe','peixe frito','um peixe frito','eu quero um peixe frito'],tip:'The x is a “sh”. “Eu quero” is your master key: add any noun and you get it.'},
+ so:{pt:'Só isso, obrigado.',en:'That’s all, thank you.',snd:'saw EE-soo, oh-bree-GAH-doo',build:['só isso','obrigado','só isso, obrigado'],tip:'A man says obrigado, a woman says obrigada.'},
+ conta:{pt:'A conta, por favor.',en:'The bill, please.',snd:'ah KONG-tah, por fah-VOR',build:['conta','a conta','a conta, por favor'],tip:'You already own “por favor” from the coconut.'},
+ egua:{pt:'Arre égua, bom demais!',en:'Good grief, that’s so good!',snd:'AH-hee EH-gwah, bong jee-MICE',build:['bom demais','arre égua','arre égua, bom demais'],tip:'“Arre égua” is pure Ceará, a “wow” that literally mentions a mare. Double r sounds like an English h.'},
+ // A Noite do Caranguejo
+ noite:{pt:"Boa noite!",en:"Good evening!",snd:"BOH-ah NOY-chee",build:["noite","boa noite"],tip:"“Te” at the end of a word sounds like “chee” here. It works for hello and for good night."},
+ mesa:{pt:"Uma mesa para dois, por favor.",en:"A table for two, please.",snd:"OO-mah MEH-zah PAH-rah doysh, por fah-VOR",build:["mesa","uma mesa","uma mesa para dois","uma mesa para dois, por favor"],tip:"One s between vowels sounds like a z. You already own the ending."},
+ car:{pt:"Eu quero dois caranguejos.",en:"I want two crabs.",snd:"EH-oo KEH-roo doysh kah-rahn-GAY-zhoosh",build:["caranguejos","dois caranguejos","eu quero dois caranguejos"],tip:"“Eu quero” again, your master key. The j is soft, like the s in “measure”."},
+ ceva:{pt:"Mais uma cerveja, por favor.",en:"Another beer, please.",snd:"mize OO-mah ser-VEH-zhah, por fah-VOR",build:["cerveja","uma cerveja","mais uma cerveja","mais uma cerveja, por favor"],tip:"“Mais” means more. Put it in front of anything you would like again."},
+ como:{pt:"Como é que come?",en:"How do you eat it?",snd:"KOH-moo eh kee KOH-mee",build:["como é que come"],tip:"It nearly rhymes with itself. Say it fast and smile."},
+ ajuda:{pt:"Pode me ajudar?",en:"Can you help me?",snd:"PAW-jee mee ah-zhoo-DAH",build:["ajudar","me ajudar","pode me ajudar"],tip:"“Pode” plus any verb makes a polite request. The final r almost disappears."},
+ deli:{pt:"Que delícia!",en:"Delicious!",snd:"kee deh-LEE-see-ah",build:["delícia","que delícia"],tip:"“Que” plus a word is the quickest compliment in Brazil."},
+ danca:{pt:"Vamos dançar?",en:"Shall we dance?",snd:"VAH-moosh dahn-SAH",build:["dançar","vamos dançar"],tip:"“Vamos” means let’s. The ç is always a plain s."},
+ // Pechincha na Feirinha
+ olhando:{pt:"Só estou olhando.",en:"I’m just looking.",snd:"saw es-TOH ol-YAHN-doo",build:["olhando","estou olhando","só estou olhando"],tip:"“Lh” is like the lli in “million”. In speech “estou” often shrinks to “tô”."},
+ quanto:{pt:"Quanto custa a rede?",en:"How much is the hammock?",snd:"KWAHN-too KOOS-tah ah HEH-jee",build:["a rede","quanto custa","quanto custa a rede"],tip:"An r at the start of a word sounds like an English h: HEH-jee."},
+ caro:{pt:"Tá muito caro!",en:"That’s too expensive!",snd:"tah MWEEN-too KAH-roo",build:["caro","muito caro","tá muito caro"],tip:"“Muito” hides an n: MWEEN-too. Say it with a hand on your heart."},
+ desc:{pt:"Tem desconto?",en:"Any discount?",snd:"teng jees-KONG-too",build:["desconto","tem desconto"],tip:"“Tem?” means “is there?” or “have you got?”. Point at things and use it all day."},
+ pago:{pt:"Eu pago cento e cinquenta.",en:"I’ll pay a hundred and fifty.",snd:"EH-oo PAH-goo SEN-too ee seen-KWEN-tah",build:["cento e cinquenta","eu pago","eu pago cento e cinquenta"],tip:"Start well below the price. It is a conversation, not a fight."},
+ fech:{pt:"Fechado!",en:"Deal!",snd:"feh-SHAH-doo",build:["fechado"],tip:"Literally “closed”. Shake hands as you say it."},
+ levar:{pt:"Vou levar também.",en:"I’ll take that too.",snd:"voh leh-VAH tahm-BENG",build:["levar","vou levar","vou levar também"],tip:"“Vou” plus a verb is the easy future: I’m going to."},
+ cartao:{pt:"Posso pagar com cartão?",en:"Can I pay by card?",snd:"PAW-soo pah-GAH kong kar-TOWNG",build:["cartão","com cartão","pagar com cartão","posso pagar com cartão"],tip:"“Ão” is “ow” through the nose. Hold your nose once to feel it."},
+ // O Almoço de Família
+ ver:{pt:"Que bom ver a senhora!",en:"So good to see you!",snd:"kee bong veh ah sen-YOH-rah",build:["a senhora","ver a senhora","que bom ver a senhora"],tip:"“A senhora” is the respectful “you” for an older woman. Grandmothers notice."},
+ fome:{pt:"Estou com fome!",en:"I’m hungry!",snd:"es-TOH kong FOH-mee",build:["fome","com fome","estou com fome"],tip:"Literally “I’m with hunger”. Say this only if you mean it."},
+ pouq:{pt:"Só um pouquinho.",en:"Just a little.",snd:"saw oong poh-KEEN-yoo",build:["pouquinho","um pouquinho","só um pouquinho"],tip:"“-inho” makes things small and sweet. It will not make the portion small."},
+ entendi:{pt:"Não entendi. Mais devagar, por favor.",en:"I didn’t get that. Slower, please.",snd:"nowng en-ten-JEE. mize jee-vah-GAH, por fah-VOR",build:["não entendi","mais devagar","mais devagar, por favor","não entendi. mais devagar, por favor"],tip:"The most useful phrase in this app. She is fast on purpose."},
+ cheio:{pt:"Estou cheio, obrigado.",en:"I’m full, thank you.",snd:"es-TOH SHAY-oo, oh-bree-GAH-doo",build:["cheio","estou cheio","estou cheio, obrigado"],tip:"“Ch” is always “sh”. You may need to say this three times."},
+ receita:{pt:"Me dá a receita?",en:"Will you give me the recipe?",snd:"mee dah ah heh-SAY-tah",build:["receita","a receita","me dá a receita"],tip:"Nothing pleases a cook more. The r at the start is an h again."},
+ aprend:{pt:"Estou aprendendo português.",en:"I’m learning Portuguese.",snd:"es-TOH ah-pren-DEN-doo por-too-GAYSH",build:["português","aprendendo português","estou aprendendo português"],tip:"“Estou” plus “-ndo” is exactly your “I’m …-ing”."},
+ volto:{pt:"Eu volto amanhã!",en:"I’ll be back tomorrow!",snd:"EH-oo VOL-too ah-mahn-YAH",build:["amanhã","volto amanhã","eu volto amanhã"],tip:"“Nh” is the ny in “canyon”."}
+};
+const H={
+ oi:{pt:'Boa tarde, meu amigo!',en:'Good afternoon, my friend!'},
+ tudo:{pt:'Tudo bem?',en:'All good?'},
+ beber:{pt:'Vai beber o quê?',en:'What are you going to drink?'},
+ gel:{pt:'Bem gelada?',en:'Really cold?'},
+ comer:{pt:'E pra comer?',en:'And to eat?'},
+ mais:{pt:'Mais alguma coisa?',en:'Anything else?'},
+ fim:{pt:'Já vai embora?',en:'Leaving already?'},
+ gostou:{pt:'Gostou do peixe?',en:'Did you like the fish?'},
+ noite:{pt:"Boa noite, chefia!",en:"Good evening, boss!"},
+ pessoas:{pt:"Quantas pessoas?",en:"How many people?"},
+ querer:{pt:"Vai querer o quê?",en:"What’ll you have?"},
+ pbeber:{pt:"E pra beber?",en:"And to drink?"},
+ olha:{pt:"Olha o caranguejo!",en:"Here comes the crab!"},
+ dificil:{pt:"Tá difícil, é?",en:"Tricky, is it?"},
+ tabom:{pt:"Tá bom?",en:"Is it good?"},
+ forro:{pt:"Ó o forró começando!",en:"Listen, the forró’s starting!"},
+ entrar:{pt:"Pode entrar, freguês!",en:"Come on in, customer!"},
+ bonita:{pt:"Olha que rede bonita!",en:"Look, what a beautiful hammock!"},
+ duzentos:{pt:"São duzentos reais.",en:"It’s two hundred reais."},
+ mao:{pt:"Mas é feita à mão!",en:"But it’s made by hand!"},
+ paga:{pt:"Quanto você paga?",en:"How much will you pay?"},
+ faco:{pt:"Faço por cento e sessenta.",en:"I’ll do it for a hundred and sixty."},
+ castanha:{pt:"E a castanha de caju?",en:"And the cashew nuts?"},
+ pcomo:{pt:"Vai pagar como?",en:"How are you paying?"},
+ entre:{pt:"Entre, meu filho!",en:"Come in, my boy!"},
+ almocou:{pt:"Já almoçou?",en:"Have you had lunch yet?"},
+ feijao:{pt:"Quer mais feijão?",en:"Do you want more beans?"},
+ magro:{pt:"Oxente, menino, tu tá magro demais, se avexe e coma!",en:"Goodness, boy, you’re far too thin, hurry up and eat!"},
+ comemais:{pt:"Coma mais, menino!",en:"Eat some more, boy!"},
+ comida:{pt:"Gostou da minha comida?",en:"Did you like my cooking?"},
+ bonito:{pt:"Tá falando bonito, viu?",en:"You’re speaking beautifully, you know?"},
+ sempre:{pt:"Volte sempre, viu?",en:"Come back any time, you hear?"}
+};
+const ALT={arrive:'A tall English tourist waves at a waiter in a beach bar',coco:'The waiter splits a coconut open while the tourist stares',peixe:'The waiter serves a huge fried fish',conta:'The tourist, full, asks for the bill at sunset',festa:'The tourist dances while the waiter plays accordion',capa:'The tourist holds up a coconut under the sun',cnoite:"The tourist and his girlfriend arrive at the stall at night",cmesa:"The waiter brings crabs and beer",cmartelo:"The tourist raises a mallet over a crab",cforro:"The couple dances while the waiter plays accordion",ftenda:"A vendor invites the tourist to his hammock stall",fcaro:"The tourist clutches his head at the price while a goat chews the hammock",faperto:"The tourist and the vendor shake hands",fpilha:"The tourist carries a tower of purchases",aporta:"The tourist brings flowers to grandma’s house",aprato:"Grandma serves a mountain of food",acheio:"The tourist is full and grandma brings another pot",atchau:"The tourist leaves with pots of food, grandma waves",capa2:"A giant crab holds a mallet and a beer under the moon",capa3:"The tourist sleeps in a hammock",capa4:"Grandma holds a steaming pot"};
+const COL={arrive:'#ffc21a',coco:'#6fcfc9',peixe:'#ff9db0',conta:'#ff9a5c',festa:'#6fcfc9',cnoite:'#8fb4ff',cmesa:'#ffc21a',cmartelo:'#ff9a5c',cforro:'#ff9db0',ftenda:'#ffc21a',fcaro:'#ff9db0',faperto:'#6fcfc9',fpilha:'#ff9a5c',aporta:'#6fcfc9',aprato:'#ffc21a',acheio:'#ff9db0',atchau:'#ff9a5c'};
+const L=(p,pic,h)=>({t:'learn',p,pic,h}),R=(p,pic)=>({t:'recall',p,pic}),V=(p,pic,h)=>({t:'live',p,pic,h});
+// turns: eight [phrase, scene, line that prompts it], in story order
+const MISSIONS=[
+ {id:'barraca',pt:'O Inglês na Barraca de Praia',en:'Survive the beach bar',c:'#ff9db0',cover:'capa',end:'festa',clip:'verse',won:'You ate, you drank, you paid',
+  verse:`O inglês chegou na praia
+Tão vermelho, um camarão,
+Pediu coco bem gelado
+Co’a maior educação,
+Comeu peixe, pagou conta
+E caiu foi no baião.`,ven:'The Englishman reached the beach, red as a prawn, ordered an ice-cold coconut with the finest manners, ate his fish, paid his bill and ended up dancing baião.',
+  turns:[['boa','arrive','oi'],['bem','arrive','tudo'],['coco','coco','beber'],['gel','coco','gel'],['peixe','peixe','comer'],['so','peixe','mais'],['conta','conta','fim'],['egua','conta','gostou']]},
+ {id:'caranguejo',pt:"A Noite do Caranguejo",en:"Crab night, with a mallet",c:'#ffe08a',cover:'capa2',end:'cforro',clip:'verse-caranguejo',won:"You hit it, you ate it, you danced",
+  verse:`Quinta-feira em Fortaleza
+Tem caranguejo e forró.
+Inglês pegou o martelo,
+Melou até o gogó,
+Comeu três, pediu mais quatro
+E dançou até dar dó.`,ven:"Thursday in Fortaleza means crab and forró. The Englishman grabbed the mallet, got messy up to his Adam’s apple, ate three, ordered four more and danced until people felt sorry for him.",
+  turns:[["noite","cnoite","noite"],["mesa","cnoite","pessoas"],["car","cmesa","querer"],["ceva","cmesa","pbeber"],["como","cmartelo","olha"],["ajuda","cmartelo","dificil"],["deli","cforro","tabom"],["danca","cforro","forro"]]},
+ {id:'feirinha',pt:"Pechincha na Feirinha",en:"Haggle for a hammock",c:'#8fd8d3',cover:'capa3',end:'fpilha',clip:'verse-feirinha',won:"You haggled, you paid, you swing",
+  verse:`Foi à feira o nosso inglês,
+Quis a rede pra levar.
+O homem pediu duzentos,
+Ele fez que ia chorar,
+Pechinchou de peito aberto
+E hoje dorme a balançar.`,ven:"Our Englishman went to the market and wanted a hammock to take home. The man asked two hundred. He made as if to cry, haggled with an open heart, and today he sleeps swinging.",
+  turns:[["olhando","ftenda","entrar"],["quanto","ftenda","bonita"],["caro","fcaro","duzentos"],["desc","fcaro","mao"],["pago","faperto","paga"],["fech","faperto","faco"],["levar","fpilha","castanha"],["cartao","fpilha","pcomo"]]},
+ {id:'almoco',pt:"O Almoço de Família",en:"Survive grandma’s cooking",c:'#ffb07a',cover:'capa4',end:'atchau',clip:'verse-almoco',won:"You came, you ate, you ate again",
+  verse:`No almoço da família
+O inglês chegou pra valer.
+A vó encheu logo o prato,
+Encheu até não caber.
+Disse ele: “Estou cheio, vó!”
+Disse ela: “Torne a comer!”`,ven:"At the family lunch the Englishman arrived ready for anything. Grandma filled his plate at once, filled it until nothing more would fit. He said: “I’m full, Gran!” She said: “Eat again!”",
+  turns:[["ver","aporta","entre"],["fome","aporta","almocou"],["pouq","aprato","feijao"],["entendi","aprato","magro"],["cheio","acheio","comemais"],["receita","acheio","comida"],["aprend","atchau","bonito"],["volto","atchau","sempre"]]}];
+const SCENE=Object.fromEntries(MISSIONS.flatMap(m=>m.turns.map(t=>[t[0],t[1]])));
+// Learn two, recall at growing distances, use them in the scene; then the whole conversation without help.
+function build(m){
+ const T=m.turns,l=i=>L(...T[i]),v=i=>V(...T[i]),k=(i,at)=>R(T[i][0],T[at][1]);
+ return [l(0),l(1),k(0,0),k(1,0),v(0),v(1),
+  l(2),k(1,2),k(2,2),l(3),k(2,2),k(3,2),v(2),v(3),
+  l(4),k(0,4),k(4,4),k(2,4),l(5),k(4,4),k(5,4),v(4),v(5),
+  l(6),k(3,6),k(6,6),k(5,6),l(7),k(6,6),k(7,6),v(6),v(7),
+  {t:'call',pic:T[0][1]},...T.map(t=>({...V(...t),real:1})),{t:'end',pic:m.end,m:m.id}];
+}
+const DAYS=[1,3,7,16,35];
+
+// ---------- state ----------
+const $=i=>document.getElementById(i),KEY='arre-egua-1';
+let S={q:null,i:0,kind:'',srs:{},done:0,m:'barraca',won:{}};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+if(S.done&&!S.won.barraca)S.won.barraca=1;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const midnight=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return +d};
+const due=()=>Object.keys(S.srs).filter(k=>P[k]&&S.srs[k].due<=Date.now());
+function grade(p,ok){const s=S.srs[p]||{l:-1};s.l=ok?Math.min(s.l+1,DAYS.length-1):0;s.due=midnight(DAYS[s.l]);S.srs[p]=s}
+
+// ---------- sound ----------
+// One audio element plays everything: phones only let an element play by itself after a tap has started it once.
+// Clips are v/<key>.mp3: phrase chunks as coco-0..n, waiter lines as h-beber, plus verse.
+const snd=new Audio();let turn=0,endClip=null;
+function hush(){turn++;snd.pause();endClip?.();stopRec()}
+function clip(src,slow){ // resolves true when it finished, false when it could not play
+ endClip?.();
+ return new Promise(ok=>{const end=v=>{if(endClip!==fin)return;endClip=null;ok(v)},fin=()=>end(false);endClip=fin;
+  snd.onended=()=>end(true);snd.onerror=()=>end(false);
+  snd.src=src;snd.preservesPitch=true;snd.defaultPlaybackRate=snd.playbackRate=slow?.65:1;snd.play().catch(()=>end(false))});
+}
+// iPhone: 'playback' gives full volume again after the microphone has been on.
+const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+// iPhone: the element may play by itself only after a play() made inside a tap, so every tap that opens a story plays silence.
+const HUSHED='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
+function unlock(){snd.src=HUSHED;snd.play().catch(()=>{})}
+const file=k=>`v/${k}.mp3`,full=k=>file(`${k}-${P[k].build.length-1}`);
+const say=(src,slow)=>{hush();return clip(src,slow)};
+
+// ---------- microphone ----------
+let mic=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder),ctx=null,live=null,mine=null;
+const wait=ms=>new Promise(f=>setTimeout(f,ms)),within=(pr,ms)=>Promise.race([pr,wait(ms).then(()=>null)]);
+// The level meter needs a running AudioContext. Phones suspend it between recordings, so replace a stuck one.
+async function meter(){
+ const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+ try{for(let i=0;i<2;i++){ctx??=new A();if(ctx.state!=='running')await within(ctx.resume(),300);if(ctx.state==='running')return ctx;ctx.close().catch(()=>{});ctx=null}}catch(e){ctx=null}
+ return null;
+}
+const wake=()=>{meter()};
+function stopRec(){live?.stop();live=null}
+// Asks for the microphone; gives up after ms. A stream that arrives too late is switched off at once.
+function openMic(ms){
+ return new Promise(ok=>{let late=false;const t=setTimeout(()=>{late=true;ok({error:'timeout'})},ms);
+  navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{if(late)return st.getTracks().forEach(x=>x.stop());clearTimeout(t);ok({st})},e=>{clearTimeout(t);if(!late)ok({error:e.name})})});
+}
+let granted=false;
+const apple=/iPhone|iPad/.test(navigator.userAgent); // Safari may ask for the microphone again, so give the person time to answer
+// Records until about a second of silence after speech. Resolves {url}, {quiet:1} or {error}.
+// on() runs when the recorder has really started, off() once the microphone is really closed.
+async function record(ok4,on,off,onLevel){
+ session('play-and-record');
+ let m=await openMic(granted&&!apple?3500:15000);
+ if(m.error==='timeout'&&granted&&!apple&&ok4())m=await openMic(3500);
+ if(m.error){session('playback');return m}
+ const st=m.st,shut=()=>st.getTracks().forEach(t=>t.stop());granted=true;
+ const ac=await meter();
+ if(!ok4()){shut();return{quiet:1}}
+ return new Promise(ok=>{
+  let mr;try{mr=new MediaRecorder(st)}catch(e){shut();return ok({error:e.name})}
+  const bits=[];let t0=0,spoke=0,floor=1,peak=0,timer,src,an,gone=false;
+  const me={stop(){if(mr.state!=='inactive')mr.stop()}};live=me;
+  try{if(ac){src=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=1024;src.connect(an);const g=ac.createGain();g.gain.value=0;an.connect(g);g.connect(ac.destination)}}catch(e){an=null}
+  const buf=an&&new Float32Array(an.fftSize);
+  const close=res=>{if(gone)return;gone=true;clearInterval(timer);src?.disconnect();shut();if(live===me)live=null;off();session('playback');setTimeout(()=>ok(res),200)};
+  mr.ondataavailable=e=>e.data.size&&bits.push(e.data);
+  mr.onerror=()=>close({error:'recorder'});
+  mr.onstop=()=>close(peak&&!spoke||!bits.length?{quiet:1}:{url:URL.createObjectURL(new Blob(bits,{type:mr.mimeType}))});
+  st.getTracks()[0].onended=()=>me.stop();
+  let begun=false;
+  const begin=mr.onstart=()=>{if(begun||gone)return;begun=true;t0=performance.now();on();
+   timer=setInterval(()=>{const t=performance.now(),age=t-t0;
+    if(an){an.getFloatTimeDomainData(buf);let q=0;for(const v of buf)q+=v*v;const l=Math.sqrt(q/buf.length);
+     if(age>80&&age<350&&l)floor=Math.min(floor,l);
+     if(age>150){peak=Math.max(peak*.999,l);if(l>Math.max(.012,Math.min(floor,.05)*1.8,peak*.3))spoke=t}
+     onLevel(Math.min(1,l*7))}
+    // peak stays 0 when the meter is dead: then just record for five seconds
+    if(peak?spoke&&t-spoke>1100||!spoke&&age>6000||age>9000:age>5000)me.stop()},60)};
+  mr.start();
+  setTimeout(()=>{if(mr.state==='recording')begin()},400); // some Safari versions never fire start
+ });
+}
+
+// ---------- home ----------
+function home(){
+ hush();drop();$('play').hidden=true;$('home').hidden=false;scrollTo(0,0);
+ const d=due(),live=S.q&&S.i<S.q.length,a=[],nextM=MISSIONS.find(m=>!S.won[m.id]),on=live&&S.kind!=='warm'?S.m:'';
+ $('line').innerHTML=MISSIONS.map(m=>`<button class="book" data-m="${m.id}" style="--c:${m.c}"><span class="t" lang="pt-BR">${m.pt}</span><span class="pic" style="background-image:url(${m.cover}.webp)"></span><span class="e">${m.en}</span>${S.won[m.id]?'<span class="won" lang="pt-BR">Feito!</span>':''}</button>`).join('');
+ if(live)a.push(['Carry on',play]);
+ if(d.length&&S.kind!=='warm'||d.length&&!live)a.push([`Warm up: ${d.length} phrase${d.length>1?'s':''} due`,warm]);
+ if(!live&&nextM)a.push([Object.keys(S.won).length?'Open the next booklet':'Go to the beach',()=>start(nextM.id)]);
+ if(!a.length)a.push(['Play the beach again',()=>start('barraca')]);
+ buttons($('act'),a.map((x,i)=>[...x,i?'':'go']));
+ const now=on||nextM?.id;if(now&&now!=='barraca'){const b=$('line').querySelector('[data-m="'+now+'"]');$('line').scrollLeft=b.offsetLeft-20}
+ const w=Object.keys(S.srs).filter(k=>P[k]);$('words').hidden=!w.length;
+ $('list').innerHTML=w.map(k=>`<div class="word"><div><b lang="pt-BR">${P[k].pt}</b><small>${P[k].en} ${when(S.srs[k].due)}</small></div><button data-say="${k}" aria-label="Hear ${P[k].en}">Hear</button></div>`).join('');
+}
+function when(t){const n=Math.round((t-midnight(0))/864e5);return n<=0?'Due now.':n===1?'Back tomorrow.':`Back in ${n} days.`}
+$('list').addEventListener('click',e=>{const k=e.target.dataset?.say;if(k)say(full(k))});
+function buttons(el,a){el.replaceChildren(...a.map(([t,f,c])=>{const b=document.createElement('button');b.textContent=t;b.className=c||'';b.onclick=f;return b}))}
+$('line').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const id=b.dataset.m;
+ if(S.q&&S.i<S.q.length&&S.kind==='mission'&&S.m===id)play();else start(id)});
+function start(id){S.m=id;S.q=build(MISSIONS.find(m=>m.id===id));S.i=0;S.kind='mission';play()}
+function warm(){S.q=due().map(p=>({...R(p,SCENE[p]),srs:1}));S.q.push({t:'end',pic:'festa',warm:1});S.i=0;S.kind='warm';play()}
+
+// ---------- play ----------
+function play(){unlock();wake();$('home').hidden=true;$('play').hidden=false;show()}
+const next=()=>{S.i++;save();show()};
+const him=(h,en)=>`<div class="bal him"><span lang="pt-BR">${H[h].pt}</span>${en?`<small>${H[h].en}</small>`:'<br><button class="quiet" id="tr">What was that?</button>'}</div>`;
+const said=t=>`<div class="bal me" lang="pt-BR">${t}</div>`,blank='<div class="bal me blank"><span class="dots">. . .</span></div>';
+function show(){
+ hush();drop();save();const s=S.q[S.i];if(!s)return home();
+ const pl=$('play');pl.className=s.t==='end'?'end':'';pl.style.setProperty('--c',COL[s.pic]);scrollTo(0,0);
+ $('pic').style.backgroundImage=`url(${s.pic}.webp)`;$('pic').setAttribute('aria-label',ALT[s.pic]);
+ const pc=Math.round(100*S.i/(S.q.length-1));$('bar').firstChild.style.width=pc+'%';$('bar').setAttribute('aria-valuenow',pc);
+ ({learn,recall,live:recall,call,end})[s.t](s);
+}
+const drop=()=>{if(mine)URL.revokeObjectURL(mine);mine=null};
+// The lamp is lit and says "Speak" exactly while the microphone is recording, and at no other time.
+function lamp(text,lit){let e=$('lamp');if(!e){e=document.createElement('div');e.id='lamp';e.innerHTML='<b></b><span></span><i></i>';$('box').append(e)}
+ e.className=lit?'lit':'';e.children[1].textContent=text;e.children[2].style.width=0;return e}
+// Opens the microphone, then hands over to the comparison. again(message) repeats this exercise, after() draws the comparison.
+async function yourTurn(again,after){
+ const id=turn,here=()=>id===turn;drop();
+ $('box').querySelectorAll('.note').forEach(e=>e.remove());
+ lamp(granted&&!apple?'Wait':'Tap Allow if your phone asks');buttons($('keys'),[]);
+ const r=await record(here,()=>{if(!here())return;lamp('Speak',true);buttons($('keys'),[['Done',()=>live?.stop()]])},()=>{if(here())lamp('Microphone off')},l=>{if(here())$('lamp').children[2].style.width=l*100+'%'});
+ if(!here()){if(r.url)URL.revokeObjectURL(r.url);return}
+ if(/NotAllowed|NotFound|Security/.test(r.error)){mic=false;return again('The microphone isn’t available here. Open this page in Chrome or Safari and allow it. You can still say it out loud without recording.')}
+ if(r.error||r.quiet){lamp(r.error?'The microphone didn’t open':'I didn’t catch any sound');buttons($('keys'),[['Carry on',()=>after()],['Try again',()=>{hush();wake();yourTurn(again,after)},'go']]);return}
+ mine=r.url;after();
+}
+// Plays the app's voice, then the learner's. Nothing is scored: the ear decides.
+function compare(src,keys){
+ const old=$('box').querySelector('.cmp');old?.remove();$('box').querySelectorAll('.note,#lamp').forEach(e=>e.remove());
+ const d=document.createElement('div');d.className='cmp';
+ d.innerHTML='<button id="c1">Brazilian</button>'+(mine?'<button id="c2">You</button>':'');$('box').append(d);
+ const one=async(b,u,slow)=>{const e=$(b);e?.classList.add('on');const v=await clip(u,slow);e?.classList.remove('on');return v};
+ const both=async slow=>{hush();const id=turn;await one('c1',src,slow);if(id!==turn||!mine)return;await new Promise(f=>setTimeout(f,350));if(id===turn)await one('c2',mine)};
+ $('c1').onclick=()=>{hush();one('c1',src)};if(mine)$('c2').onclick=()=>{hush();one('c2',mine)};
+ buttons($('keys'),[['Compare again',()=>both()],['Slower',()=>both(true)],...keys]);
+ both();
+}
+async function learn(s,n=0,note){
+ hush();const id=turn,p=P[s.p],last=n===p.build.length-1,src=file(`${s.p}-${n}`),go=()=>last?next():learn(s,n+1);
+ $('talk').innerHTML=him(s.h,true);
+ $('box').innerHTML=`<p class="ask">New phrase: <b>${p.en}</b></p><p class="big" lang="pt-BR" style="margin-top:4px">${last?p.pt:p.build[n]}</p>${last?`<p class="snd">${p.snd}</p>`:''}<p class="tip">${p.tip}</p>${note?`<p class="tip note"><b>${note}</b></p>`:''}`;
+ if(!mic){buttons($('keys'),[['Slower',()=>say(src,true)],['Hear it',()=>say(src)],['Next',go,'go']]);if(!note)say(src);return}
+ buttons($('keys'),[['Skip listening',()=>{hush();speak()}]]);
+ const speak=()=>yourTurn(m=>learn(s,n,m),()=>compare(src,[['Say it again',()=>{hush();speak()}],['Next',go,'go']]));
+ lamp('Listen');await clip(src);if(id===turn)speak();
+}
+async function recall(s,note){
+ hush();const id=turn,p=P[s.p],lv=s.t==='live';
+ $('talk').innerHTML=(lv?him(s.h):'')+blank;
+ if(lv)$('tr').onclick=e=>{const m=document.createElement('small');m.textContent=H[s.h].en;e.target.replaceWith(m)};
+ $('box').innerHTML=`<p class="ask">${s.real?'Answer out loud.':'Say it in Portuguese, out loud:'}</p>${s.real?'':`<p class="big">${p.en}</p>`}${note?`<p class="tip note"><b>${note}</b></p>`:''}`;
+ if(s.real){const h=document.createElement('button');h.className='quiet';h.textContent='Give me a hint';h.onclick=()=>{const e=document.createElement('p');e.className='big';e.textContent=p.en;h.replaceWith(e)};$('box').append(h)}
+ if(!mic){buttons($('keys'),[...(lv?[['Hear it again',()=>say(file('h-'+s.h))]]:[]),['I said it',()=>reveal(s),'go']]);if(lv&&!note)clip(file('h-'+s.h));return}
+ buttons($('keys'),[]);
+ lamp(lv?'Listen':'Wait');if(lv)await clip(file('h-'+s.h));
+ if(id===turn)yourTurn(m=>recall(s,m),()=>reveal(s));
+}
+function reveal(s){
+ const p=P[s.p];
+ $('talk').innerHTML=(s.h?him(s.h,true):'')+said(p.pt);
+ $('box').innerHTML=`<p class="ask">${p.en}</p><p class="snd">${p.snd}</p>`;
+ compare(full(s.p),[['Bring it back soon',()=>mark(s,false)],['Next',()=>mark(s,true),'go']]);
+}
+function mark(s,ok){
+ if(s.real||s.srs&&!s.again)grade(s.p,ok);
+ if(!ok&&!s.real){const r={...R(s.p,s.pic),srs:s.srs,again:1},stop=S.q.findIndex((x,i)=>i>S.i&&(x.t==='call'||x.t==='end'));
+  S.q.splice(Math.min(S.i+3,stop),0,r)}
+ next();
+}
+function call(){
+ $('talk').innerHTML='';
+ $('box').innerHTML='<p style="height:26px"></p><p class="big">Now for real</p><p class="tip">The whole scene, start to finish. They talk, you answer. No English this time unless you ask for a hint.</p>';
+ buttons($('keys'),[['Walk in',next,'go']]);
+}
+function end(s){
+ const m=MISSIONS.find(m=>m.id===(s.m||'barraca'));
+ if(!s.warm&&!s.counted){s.counted=1;S.done++;S.won[m.id]=1;save()}
+ $('box').innerHTML=s.warm?'<p class="big">Still got it</p><p class="tip">The phrases you nailed will stay away longer. The others are back tomorrow.</p>':
+ `<p class="big">${m.won}</p><p id="verse" lang="pt-BR">${m.verse}</p><p class="tip">${m.ven}</p><p class="tip"><b>Come back tomorrow</b> for a two-minute warm-up. That is when it sticks.</p>`;
+ const a=[['Done',()=>{S.q=null;S.i=0;save();home()},'go']];
+ if(!s.warm)a.unshift(['Hear the verse',()=>say(file(m.clip))]);
+ buttons($('keys'),a);
+}
+$('quit').onclick=home;
+for(const p of Object.keys(ALT))new Image().src=p+'.webp';
+home();
+}
+</script></body></html>
