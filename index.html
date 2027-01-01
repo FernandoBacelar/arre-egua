@@ -82,7 +82,7 @@ button:focus-visible{outline:3px solid var(--t);outline-offset:3px}
 
 <main id="home">
   <h1>Arre Égua!</h1>
-  <p class="sub">Speak Portuguese in Fortaleza, one scrape at a time. Four stories, ten minutes each, out loud, from zero.</p>
+  <p class="sub">Speak Portuguese in Fortaleza, one scrape at a time. Six stories, ten minutes each, out loud, from zero.</p>
   <div id="line" tabindex="0" aria-label="Missions"></div>
   <div id="act"></div>
   <section id="words" hidden><h2>Phrases in your pocket</h2><div id="list"></div></section>
@@ -136,7 +136,24 @@ const P={
  cheio:{pt:"Estou cheio, obrigado.",en:"I’m full, thank you.",snd:"es-TOH SHAY-oo, oh-bree-GAH-doo",build:["cheio","estou cheio","estou cheio, obrigado"],tip:"“Ch” is always “sh”. You may need to say this three times."},
  receita:{pt:"Me dá a receita?",en:"Will you give me the recipe?",snd:"mee dah ah heh-SAY-tah",build:["receita","a receita","me dá a receita"],tip:"Nothing pleases a cook more. The r at the start is an h again."},
  aprend:{pt:"Estou aprendendo português.",en:"I’m learning Portuguese.",snd:"es-TOH ah-pren-DEN-doo por-too-GAYSH",build:["português","aprendendo português","estou aprendendo português"],tip:"“Estou” plus “-ndo” is exactly your “I’m …-ing”."},
- volto:{pt:"Eu volto amanhã!",en:"I’ll be back tomorrow!",snd:"EH-oo VOL-too ah-mahn-YAH",build:["amanhã","volto amanhã","eu volto amanhã"],tip:"“Nh” is the ny in “canyon”."}
+ volto:{pt:"Eu volto amanhã!",en:"I’ll be back tomorrow!",snd:"EH-oo VOL-too ah-mahn-YAH",build:["amanhã","volto amanhã","eu volto amanhã"],tip:"“Nh” is the ny in “canyon”."},
+ // Cearensês Valendo
+ mei:{pt:"Ó o mei!",en:"Mind out, coming through!",snd:"AW oo MAY",build:["o mei", "ó o mei"],tip:"Literally “look at the middle”. Shout it with your hands full and the crowd will part."},
+ diab:{pt:"Diabéisso?",en:"What the devil is that?",snd:"jah-BEH-ee-soo",build:["isso", "diabéisso"],tip:"“Que diabo é isso?” squeezed into one word. Half shock, half joke."},
+ mato:{pt:"Rebola no mato!",en:"Chuck it out!",snd:"heh-BAW-lah noo MAH-too",build:["no mato", "rebola no mato"],tip:"Elsewhere in Brazil “rebolar” is to wiggle your hips. In Ceará it is to throw something away, here into the bushes."},
+ abir:{pt:"Tu é abirobado, é?",en:"Are you daft, or what?",snd:"too eh ah-bee-roh-BAH-doo, eh",build:["abirobado", "tu é abirobado", "tu é abirobado, é"],tip:"“Abirobado” is harmlessly mad. The extra “é?” at the end is pure Ceará. Friends only."},
+ bone:{pt:"Deixe de botar boneco!",en:"Stop making a scene!",snd:"DAY-shee jee boh-TAH boh-NEH-koo",build:["boneco", "botar boneco", "deixe de botar boneco"],tip:"Literally “stop putting up a puppet”. “Botar boneco” is making a fuss over nothing."},
+ dento:{pt:"Aí dento!",en:"Up yours!",snd:"ah-EE DEN-too",build:["dento", "aí dento"],tip:"Rude! It is the Ceará comeback to any teasing. Only with friends who are already laughing. Never with grandma."},
+ arro:{pt:"Arrocha!",en:"Go for it!",snd:"ah-HAW-shah",build:["arrocha"],tip:"Literally “squeeze it tight”. Say it to cheer someone on, or to say you are in."},
+ beco:{pt:"Vou pegar o beco!",en:"I’m off!",snd:"voh peh-GAH oo BEH-koo",build:["o beco", "pegar o beco", "vou pegar o beco"],tip:"Literally “I’m going to take the alley”. The quick way out of any party."},
+ baixa:{pt:"É na baixa da égua!",en:"It’s in the middle of nowhere!",snd:"eh nah BYE-shah dah EH-gwah",build:["da égua", "baixa da égua", "é na baixa da égua"],tip:"Literally “the mare’s hollow”: absurdly far away. Do not tell a person to go there, that one is rude."},
+ area:{pt:"Tô areado!",en:"I’m completely lost!",snd:"toh ah-ree-AH-doo",build:["areado", "tô areado"],tip:"“Tô” is “estou” in a hurry. “Areado” works for lost on the road and lost in the conversation."},
+ peba:{pt:"Esse carro é peba!",en:"This car is rubbish!",snd:"EH-see KAH-hoo eh PEH-bah",build:["peba", "é peba", "esse carro é peba"],tip:"“Peba” is anything cheap and badly made. Point it at things, not at people."},
+ aper:{pt:"Tô aperreado!",en:"I’m stressed out!",snd:"toh ah-peh-hee-AH-doo",build:["aperreado", "tô aperreado"],tip:"The double r is an h again. Use it for traffic, deadlines and smoke under the bonnet."},
+ liso:{pt:"Tô liso!",en:"I’m skint!",snd:"toh LEE-zoo",build:["liso", "tô liso"],tip:"Literally “I’m smooth”: nothing in the pockets. Very handy near street sellers."},
+ doida:{pt:"Vou na doida!",en:"I’ll just wing it!",snd:"voh nah DOY-dah",build:["na doida", "vou na doida"],tip:"“Na doida” is doing it with no plan at all. The national method for fixing cars."},
+ fresc:{pt:"Tá frescando, é?",en:"Are you winding me up?",snd:"tah fres-KAHN-doo, eh",build:["frescando", "tá frescando", "tá frescando, é"],tip:"“Frescar” is to tease, and everyone in Ceará does it. Careful: “fresco” on its own is an insult."},
+ mi:{pt:"Só o mi!",en:"Absolutely brilliant!",snd:"saw oo MEE",build:["o mi", "só o mi"],tip:"Literally “only the corn”, the best bit. “Milho” loses its tail and becomes “mi”."}
 };
 const H={
  oi:{pt:'Boa tarde, meu amigo!',en:'Good afternoon, my friend!'},
@@ -170,10 +187,26 @@ const H={
  comemais:{pt:"Coma mais, menino!",en:"Eat some more, boy!"},
  comida:{pt:"Gostou da minha comida?",en:"Did you like my cooking?"},
  bonito:{pt:"Tá falando bonito, viu?",en:"You’re speaking beautifully, you know?"},
- sempre:{pt:"Volte sempre, viu?",en:"Come back any time, you hear?"}
+ sempre:{pt:"Volte sempre, viu?",en:"Come back any time, you hear?"},
+ gelo:{pt:"Traz o gelo, macho!",en:"Bring the ice, mate!"},
+ achei:{pt:"Olha o que eu achei!",en:"Look what I found!"},
+ presta:{pt:"Essa chinela ainda presta?",en:"Is this flip-flop still any good?"},
+ calcada:{pt:"Pois eu vou pra festa com ela!",en:"Well, I’m wearing it to the party!"},
+ roubou:{pt:"Tu roubou no dominó!",en:"You cheated at dominoes!"},
+ jogar:{pt:"Inglês não sabe jogar!",en:"The English can’t play!"},
+ bora:{pt:"Bora mais uma?",en:"One more round?"},
+ javai:{pt:"Já vai, macho?",en:"Off already, mate?"},
+ longe:{pt:"É longe, é?",en:"Is it far, then?"},
+ caminho:{pt:"Tu sabe o caminho?",en:"Do you know the way?"},
+ carro:{pt:"Gostou do meu carro?",en:"Do you like my car?"},
+ calma:{pt:"Calma, macho!",en:"Calm down, mate!"},
+ dinheiro:{pt:"Tem dinheiro aí?",en:"Got any money on you?"},
+ consertar:{pt:"Tu sabe consertar carro?",en:"Do you know how to fix a car?"},
+ lindo:{pt:"Tá lindo, macho!",en:"You look gorgeous, mate!"},
+ prestou:{pt:"E a praia, prestou?",en:"So, was the beach any good?"}
 };
-const ALT={arrive:'A tall English tourist waves at a waiter in a beach bar',coco:'The waiter splits a coconut open while the tourist stares',peixe:'The waiter serves a huge fried fish',conta:'The tourist, full, asks for the bill at sunset',festa:'The tourist dances while the waiter plays accordion',capa:'The tourist holds up a coconut under the sun',cnoite:"The tourist and his girlfriend arrive at the stall at night",cmesa:"The waiter brings crabs and beer",cmartelo:"The tourist raises a mallet over a crab",cforro:"The couple dances while the waiter plays accordion",ftenda:"A vendor invites the tourist to his hammock stall",fcaro:"The tourist clutches his head at the price while a goat chews the hammock",faperto:"The tourist and the vendor shake hands",fpilha:"The tourist carries a tower of purchases",aporta:"The tourist brings flowers to grandma’s house",aprato:"Grandma serves a mountain of food",acheio:"The tourist is full and grandma brings another pot",atchau:"The tourist leaves with pots of food, grandma waves",capa2:"A giant crab holds a mallet and a beer under the moon",capa3:"The tourist sleeps in a hammock",capa4:"Grandma holds a steaming pot"};
-const COL={arrive:'#ffc21a',coco:'#6fcfc9',peixe:'#ff9db0',conta:'#ff9a5c',festa:'#6fcfc9',cnoite:'#8fb4ff',cmesa:'#ffc21a',cmartelo:'#ff9a5c',cforro:'#ff9db0',ftenda:'#ffc21a',fcaro:'#ff9db0',faperto:'#6fcfc9',fpilha:'#ff9a5c',aporta:'#6fcfc9',aprato:'#ffc21a',acheio:'#ff9db0',atchau:'#ff9a5c'};
+const ALT={arrive:'A tall English tourist waves at a waiter in a beach bar',coco:'The waiter splits a coconut open while the tourist stares',peixe:'The waiter serves a huge fried fish',conta:'The tourist, full, asks for the bill at sunset',festa:'The tourist dances while the waiter plays accordion',capa:'The tourist holds up a coconut under the sun',cnoite:"The tourist and his girlfriend arrive at the stall at night",cmesa:"The waiter brings crabs and beer",cmartelo:"The tourist raises a mallet over a crab",cforro:"The couple dances while the waiter plays accordion",ftenda:"A vendor invites the tourist to his hammock stall",fcaro:"The tourist clutches his head at the price while a goat chews the hammock",faperto:"The tourist and the vendor shake hands",fpilha:"The tourist carries a tower of purchases",aporta:"The tourist brings flowers to grandma’s house",aprato:"Grandma serves a mountain of food",acheio:"The tourist is full and grandma brings another pot",atchau:"The tourist leaves with pots of food, grandma waves",capa2:"A giant crab holds a mallet and a beer under the moon",capa3:"The tourist sleeps in a hammock",capa4:"Grandma holds a steaming pot",rmei:"The tourist rushes through a party with a crate of ice while the cousin holds up an old flip-flop",rchinela:"The tourist holds his nose and points the old flip-flop towards the bushes",rdomino:"The cousin accuses the tourist of cheating at dominoes while the girlfriend laughs",rbeco:"The couple leaves the party at night while everyone jeers happily",rperdido:"The tourist and the cousin are lost in an old jeep",rcarro:"The jeep breaks down in a cloud of smoke",rconserto:"The tourist, pockets empty, holds a spanner by the jeep",rpraia:"They reach the beach, the tourist covered in grease",capa5:"A laughing goat in a leather hat holds a domino",capa6:"A donkey drives a smoking jeep while a goat reads the map"};
+const COL={arrive:'#ffc21a',coco:'#6fcfc9',peixe:'#ff9db0',conta:'#ff9a5c',festa:'#6fcfc9',cnoite:'#8fb4ff',cmesa:'#ffc21a',cmartelo:'#ff9a5c',cforro:'#ff9db0',ftenda:'#ffc21a',fcaro:'#ff9db0',faperto:'#6fcfc9',fpilha:'#ff9a5c',aporta:'#6fcfc9',aprato:'#ffc21a',acheio:'#ff9db0',atchau:'#ff9a5c',rmei:'#ffc21a',rchinela:'#6fcfc9',rdomino:'#8fb4ff',rbeco:'#ff9db0',rperdido:'#ff9a5c',rcarro:'#ff9db0',rconserto:'#ffc21a',rpraia:'#6fcfc9'};
 const L=(p,pic,h)=>({t:'learn',p,pic,h}),R=(p,pic)=>({t:'recall',p,pic}),V=(p,pic,h)=>({t:'live',p,pic,h});
 // turns: eight [phrase, scene, line that prompts it], in story order
 const MISSIONS=[
@@ -208,7 +241,23 @@ A vó encheu logo o prato,
 Encheu até não caber.
 Disse ele: “Estou cheio, vó!”
 Disse ela: “Torne a comer!”`,ven:"At the family lunch the Englishman arrived ready for anything. Grandma filled his plate at once, filled it until nothing more would fit. He said: “I’m full, Gran!” She said: “Eat again!”",
-  turns:[["ver","aporta","entre"],["fome","aporta","almocou"],["pouq","aprato","feijao"],["entendi","aprato","magro"],["cheio","acheio","comemais"],["receita","acheio","comida"],["aprend","atchau","bonito"],["volto","atchau","sempre"]]}];
+  turns:[["ver","aporta","entre"],["fome","aporta","almocou"],["pouq","aprato","feijao"],["entendi","aprato","magro"],["cheio","acheio","comemais"],["receita","acheio","comida"],["aprend","atchau","bonito"],["volto","atchau","sempre"]]},
+ {id:'valendo',pt:"Cearensês Valendo",en:"Street party, street talk",c:'#a9c6ff',cover:'capa5',end:'rbeco',clip:'verse-valendo',won:"You shouted, you teased, you slipped away",
+  verse:`Na calçada o nosso inglês
+Já fala que nem a gente:
+Gritou “ó o mei!” na festa,
+Soltou “aí dento!” contente,
+Botou boneco e riu tanto
+Que quase perdeu um dente.`,ven:"Out on the pavement our Englishman already talks like one of us: he yelled “ó o mei!” at the party, let out a happy “aí dento!”, kicked up a fuss and laughed so hard he nearly lost a tooth.",
+  turns:[["mei","rmei","gelo"],["diab","rmei","achei"],["mato","rchinela","presta"],["abir","rchinela","calcada"],["bone","rdomino","roubou"],["dento","rdomino","jogar"],["arro","rbeco","bora"],["beco","rbeco","javai"]]},
+ {id:'valendo2',pt:"Cearensês Valendo 2",en:"Lost, broke and laughing",c:'#ffd23d',cover:'capa6',end:'rpraia',clip:'verse-valendo2',won:"You got lost, you broke down, you got there",
+  verse:`Lá na baixa da égua, liso,
+Num carro peba e fumando,
+O inglês foi na doida mesmo
+E o motor saiu roncando.
+Chegou na praia: só o mi!
+E o povo todo mangando.`,ven:"Out in the middle of nowhere, skint, in a rubbish car belching smoke, the Englishman just winged it and the engine roared back to life. He reached the beach, absolutely brilliant, with everybody laughing at him.",
+  turns:[["baixa","rperdido","longe"],["area","rperdido","caminho"],["peba","rcarro","carro"],["aper","rcarro","calma"],["liso","rconserto","dinheiro"],["doida","rconserto","consertar"],["fresc","rpraia","lindo"],["mi","rpraia","prestou"]]}];
 const SCENE=Object.fromEntries(MISSIONS.flatMap(m=>m.turns.map(t=>[t[0],t[1]])));
 // Learn two, recall at growing distances, use them in the scene; then the whole conversation without help.
 function build(m){
