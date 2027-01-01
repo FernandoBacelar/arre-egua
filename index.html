@@ -27,7 +27,7 @@ button:focus-visible{outline:3px solid var(--t);outline-offset:3px}
 #home>*{margin-inline:20px}
 #home h1{line-height:1.2;font-size:clamp(46px,13vw,92px)}
 #home .sub{font-size:19px;margin-top:8px;max-width:34em}
-#line{margin:20px 0 0!important;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 22px;position:relative;scroll-padding-left:20px;background:linear-gradient(var(--k),var(--k)) 0 20px/100% 4px no-repeat local}
+#line{margin:0!important;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 22px;position:relative;scroll-padding-left:20px;background:linear-gradient(var(--k),var(--k)) 0 20px/100% 4px no-repeat local}
 .book{flex:0 0 min(62vw,270px);scroll-snap-align:start;position:relative;border:3px solid var(--k);background:var(--c);padding:22px 12px 12px;text-align:center;box-shadow:5px 5px 0 var(--k);display:flex;flex-direction:column;gap:8px;border-radius:0}
 .book::before,.book::after{content:"";position:absolute;top:-20px;width:11px;height:32px;background:var(--w);border:3px solid var(--k);border-radius:3px}
 .book::before{left:18%}.book::after{right:18%}
@@ -41,6 +41,16 @@ button:focus-visible{outline:3px solid var(--t);outline-offset:3px}
 #words h2{font-size:26px;margin-bottom:10px}
 .word{display:flex;align-items:center;gap:12px;border-top:2px solid var(--k);padding:10px 0}
 .word div{flex:1}.word b{display:block;font-size:19px;line-height:1.2}.word small{font-size:15px}
+
+/* birthday card */
+#gift{max-width:520px;min-height:100%;margin:auto;padding:20px 20px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;background:#ff9db0}
+body.gifting{background:#ff9db0}
+#gift h2{font-size:clamp(34px,10.5vw,52px)}
+#gift img{display:block;width:100%;height:min(88vw,38vh);object-fit:contain;mix-blend-mode:multiply}
+#gift p{font-size:19px;line-height:1.3;text-wrap:balance}#gift .pt{font-weight:700}#gift .en{font-size:17px}
+#gift .go small{display:block;font:500 15px/1.2 "Zilla Slab",Rockwell,serif;margin-top:3px}
+#rope{height:34px;margin-top:6px!important;position:relative}
+#bow{position:absolute;right:0;bottom:-26px;z-index:1;width:64px;min-height:52px;padding:0;background:none;border:0}#bow svg{display:block;width:100%}
 
 /* play */
 #play{height:100%;min-height:560px;max-width:560px;margin:auto;display:flex;flex-direction:column;background:var(--c,var(--y))}
@@ -80,9 +90,18 @@ button:focus-visible{outline:3px solid var(--t);outline-offset:3px}
 #play.end #talk{display:none}
 </style></head><body>
 
+<main id="gift" hidden>
+  <h2 lang="pt-BR">Feliz aniversário, Maria!</h2>
+  <img src="presente.webp" alt="Woodcut of Austin and Maria with a birthday cake, bunting, sun and cacti">
+  <p class="pt" lang="pt-BR">Um presente do seu tio Fernando, para o Austin falar a sua língua.</p>
+  <p class="en">A present from your uncle Fernando, so that Austin can speak your language.</p>
+  <button class="go" id="open"><span lang="pt-BR">Abrir o presente</span><small>Open your present</small></button>
+</main>
+
 <main id="home">
   <h1>Arre Égua!</h1>
   <p class="sub">Speak Portuguese in Fortaleza, one scrape at a time. Six stories, ten minutes each, out loud, from zero.</p>
+  <div id="rope"><button id="bow" aria-label="See the birthday card again"><svg viewBox="0 0 64 52" fill="#e5341d" stroke="#16110d" stroke-width="3" stroke-linejoin="round"><path d="M29 22 17 48l8-3 5 5 4-24zM35 22l12 26-8-3-5 5-4-24z"/><path d="M28 18C18 4 4 3 4 9c0 7 0 14 1 20 3 5 15 0 23-7zM36 18C46 4 60 3 60 9c0 7 0 14-1 20-3 5-15 0-23-7z"/><path d="M10 13l9 5M54 13l-9 5M11 23l8-3M53 23l-8-3" fill="none"/><rect x="26" y="13" width="12" height="13" rx="3"/></svg></button></div>
   <div id="line" tabindex="0" aria-label="Missions"></div>
   <div id="act"></div>
   <section id="words" hidden><h2>Phrases in your pocket</h2><div id="list"></div></section>
@@ -460,6 +479,12 @@ function end(s){
 }
 $('quit').onclick=home;
 for(const p of Object.keys(ALT))new Image().src=p+'.webp';
+// The birthday card opens the first visit; the bow on the line brings it back.
+const gift=on=>{$('gift').hidden=!on;$('home').hidden=on;document.body.classList.toggle('gifting',on);scrollTo(0,0)};
+$('open').onclick=()=>{try{localStorage.setItem('arre-egua-gift','1')}catch(e){}gift(false);home()};
+$('bow').onclick=()=>{hush();gift(true)};
 home();
+let opened=null;try{opened=localStorage.getItem('arre-egua-gift')}catch(e){}
+if(!opened)gift(true);
 }
 </script></body></html>
